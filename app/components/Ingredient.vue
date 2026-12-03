@@ -68,14 +68,13 @@ const hasTooltip = computed(() =>
     Boolean(ingredientValue.value.longNote) || (ingredientValue.value.substitutions.length && !props.inline) || isFullAmountUsedInRecipe.value === false
 );
 
-const { ingredientContainerRefName, tooltipComponentRefName, handleMouseEnter, handleMouseLeave } = useAdaptiveTooltip(
-    hasTooltip.value
-);
+const id = useId();
+const anchorName = `--ingredient-wrapper-${id}`;
 </script>
 
 <template>
-    <div class="ingredient-container" :ref="ingredientContainerRefName">
-        <span class="ingredient-wrapper" @mouseenter="handleMouseEnter" @mouseleave="handleMouseLeave">
+    <div class="ingredient-container">
+        <span class="ingredient-wrapper" :style="`anchor-name: ${anchorName}`">
             <span class="ingredient">{{ ingredientString }}</span>
             <!-- The existing formatting here is very important for preserving whitespace. -->
             <!-- prettier-ignore -->
@@ -88,15 +87,12 @@ const { ingredientContainerRefName, tooltipComponentRefName, handleMouseEnter, h
             v-if="hasTooltip"
             :ingredient="ingredientValue"
             :is-full-amount-used-in-recipe="isFullAmountUsedInRecipe"
-            :handle-mouse-enter="handleMouseEnter"
-            :handle-mouse-leave="handleMouseLeave"
-            :ref="tooltipComponentRefName" />
+            :style="`position-anchor: ${anchorName}`" />
     </div>
 </template>
 
 <style scoped>
 .ingredient-container {
-    position: relative;
     display: inline-block;
 }
 
