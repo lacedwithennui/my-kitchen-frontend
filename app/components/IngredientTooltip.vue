@@ -26,12 +26,8 @@ withDefaults(defineProps<Props>(), { isFullAmountUsedInRecipe: undefined });
         ref="ingredient-tooltip"
         @mouseenter="handleMouseEnter"
         @mouseleave="handleMouseLeave">
-        <p v-if="isFullAmountUsedInRecipe">
-            <CircleCheckBigIcon class="icon-inline" />This is all of the {{ ingredient.name }} listed in the ingredients
-            list.
-        </p>
         <!-- Ignore other falsy values like undefined -->
-        <p v-else-if="isFullAmountUsedInRecipe === false">
+        <p v-if="isFullAmountUsedInRecipe === false">
             <ChartPieIcon class="icon-inline" />This is just a portion of the full amount of
             {{ ingredient.name }} listed in the ingredients list.
         </p>
@@ -42,9 +38,7 @@ withDefaults(defineProps<Props>(), { isFullAmountUsedInRecipe: undefined });
             <ArrowLeftRightIcon class="icon-inline" />Substitute for:
         </p>
         <div v-for="(substitution, index) in ingredient.substitutions" class="substitution">
-            <p v-for="substitutionIngredient in substitution">
-                {{ substitutionIngredient.toString() }}
-            </p>
+            <Ingredient v-for="substitutionIngredient in substitution" :ingredient="substitutionIngredient" />
             <!-- Don't show "---- or ----" separator after last substitution -->
             <p v-if="index < ingredient.substitutions.length - 1" class="substitution-separator">or</p>
         </div>
@@ -54,6 +48,10 @@ withDefaults(defineProps<Props>(), { isFullAmountUsedInRecipe: undefined });
 <style scoped>
 p {
     margin: 0px;
+}
+
+.ingredient-wrapper:hover + .ingredient-tooltip {
+    visibility: visible;
 }
 
 .ingredient-tooltip {

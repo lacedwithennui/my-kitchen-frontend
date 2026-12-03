@@ -13,32 +13,19 @@
             "id": "7dcaed44-4ca5-4c1d-be52-b81c2598fb38",
             "quantity": 1.5,
             "unit": "pound",
-            "name": "top round beef",
-            "longNote": "You can use anywhere between 1-2 lbs top round beef for this recipe.",
+            "name": "whole chuck roast",
+            "longNote": "You can use anywhere between 1-2 lbs chuck roast for this recipe.",
             "substitutions": []
         },
         {
             "id": "234b6ab5-265c-40b0-ac62-9aa0715416da",
-            "quantity": 0.5,
+            "quantity": 1,
             "name": "large white onion",
-            "inlineNote": "roughly chopped",
             "substitutions": [
                 [
                     {
-                        "quantity": 0.5,
+                        "quantity": 1,
                         "name": "large yellow onion"
-                    }
-                ],
-                [
-                    {
-                        "quantity": 1,
-                        "name": "small white onion"
-                    }
-                ],
-                [
-                    {
-                        "quantity": 1,
-                        "name": "small yellow onion"
                     }
                 ]
             ]
@@ -48,22 +35,22 @@
             "quantity": 4,
             "unit": "clove",
             "name": "garlic",
-            "inlineNote": "peeled and crushed",
             "substitutions": []
         },
         {
             "id": "40bcea98-78ec-42de-88de-025c53318558",
-            "quantity": 0.5,
+            "quantity": 1,
             "unit": "can",
             "name": "chipotles in adobo sauce",
-            "longNote": "About 4 whole peppers, plus half of the adobo sauce.",
+            "longNote": "About 6-8 whole peppers, plus all of the adobo sauce.",
             "substitutions": []
         },
         {
             "id": "3e664508-4f6b-4bf9-8b47-b6e610d54022",
-            "quantity": 0.5,
+            "quantity": 1,
             "unit": "can",
             "name": "green chiles",
+            "longNote": "If you want it less spicy, you may use half of the can without sacrificing flavor.",
             "substitutions": []
         },
         {
@@ -72,37 +59,39 @@
             "unit": "can",
             "name": "tomato sauce",
             "inlineNote": "15 oz",
-            "substitutions": []
-        },
-        {
-            "id": "d2746cfb-e8aa-4a0f-a3dc-a1cc77ce003d",
-            "quantity": 0.5,
-            "unit": "cup",
-            "name": "water",
-            "substitutions": []
+            "substitutions": [
+                [
+                    {
+                        "quantity": 0.5,
+                        "unit": "can",
+                        "name": "crushed tomato",
+                        "inlineNote": "from a 28 oz can"
+                    }
+                ]
+            ]
         },
         {
             "id": "4540e996-b590-4c35-b5a4-9f0644422753",
-            "quantity": 2,
+            "quantity": 2.5,
             "unit": "cup",
             "name": "beef broth",
             "substitutions": [
                 [
                     {
-                        "quantity": 2,
+                        "quantity": 2.5,
                         "unit": "cup",
                         "name": "beef stock"
                     }
                 ],
                 [
                     {
-                        "quantity": 2,
+                        "quantity": 2.5,
                         "unit": "cup",
                         "name": "water"
                     },
                     {
-                        "quantity": 1,
-                        "unit": "tsp",
+                        "quantity": 3,
+                        "unit": "teaspoon",
                         "name": "better than bullion beef flavor"
                     }
                 ]
@@ -112,7 +101,7 @@
             "id": "00c312bf-4f23-462c-88bd-57b484c7a3b3",
             "quantity": 1,
             "unit": "tablespoon",
-            "name": "salt",
+            "name": "kosher salt",
             "substitutions": []
         },
         {
@@ -148,7 +137,6 @@
             "quantity": 1,
             "unit": "tablespoon",
             "name": "olive oil",
-            "inlineNote": "optional",
             "substitutions": [
                 [
                     {
@@ -164,7 +152,7 @@
         [
             {
                 "type": "text",
-                "content": "Take "
+                "content": "Pat both sides of "
             },
             {
                 "type": "ingredient",
@@ -174,7 +162,7 @@
             },
             {
                 "type": "text",
-                "content": " out of the fridge and open the packaging. Then, pat both sides dry with a paper towel and rub "
+                "content": " dry with a paper towel and rub in "
             },
             {
                 "type": "ingredientChain",
@@ -191,48 +179,94 @@
             },
             {
                 "type": "text",
-                "content": " in on both sides on a cutting board. Let it rest outside of the fridge while you do the next few steps."
+                "content": " on both sides. Let it rest outside of the fridge while you do the next few steps."
             }
         ],
         [
             {
                 "type": "text",
-                "content": "In a dutch oven or large pot over medium-high heat, add "
+                "content": "Peel and roughly chop "
+            },
+            {
+                "type": "ingredient",
+                "content": {
+                    "id": "234b6ab5-265c-40b0-ac62-9aa0715416da"
+                }
+            },
+            {
+                "type": "text",
+                "content": ", and peel and crush "
+            },
+            {
+                "type": "ingredient",
+                "content": {
+                    "id": "f7f7b74b-45bd-402b-9e70-3ff1efd8af2b"
+                }
+            },
+            {
+                "type": "text",
+                "content": "."
+            }
+        ],
+        [
+            {
+                "type": "text",
+                "content": "In a dutch oven over medium-high heat, add "
+            },
+            {
+                "type": "ingredient",
+                "content": {
+                    "id": "7d9522d4-2378-4e68-a4b3-607412475d97"
+                }
+            },
+            {
+                "type": "text",
+                "content": " and the chopped onion and crushed garlic. Cook until the onions start to turn transluscent and smell (about 3 minutes), stirring occasionally."
+            }
+        ],
+        [
+            {
+                "type": "text",
+                "content": "Stir in "
             },
             {
                 "type": "ingredientChain",
                 "content": [
                     {
-                        "id": "234b6ab5-265c-40b0-ac62-9aa0715416da"
+                        "id": "b5c8708e-cebc-473f-861c-f799438cf766"
                     },
                     {
-                        "id": "f7f7b74b-45bd-402b-9e70-3ff1efd8af2b"
+                        "id": "46f978a0-2b00-4a93-86a6-5d35d2d356bb"
                     },
                     {
-                        "id": "40bcea98-78ec-42de-88de-025c53318558"
-                    },
-                    {
-                        "id": "3e664508-4f6b-4bf9-8b47-b6e610d54022"
-                    },
-                    {
-                        "id": "00c312bf-4f23-462c-88bd-57b484c7a3b3",
-                        "quantity": 1,
-                        "unit": "teaspoon"
+                        "id": "fae074fa-acfc-48f4-9a9d-7b02c25c5f53"
                     }
                 ]
             },
             {
                 "type": "text",
-                "content": ". Cook until the onions start to "
+                "content": " and let the seasonings toast for 1 minute, stirring often."
+            }
+        ],
+        [
+            {
+                "type":"text",
+                "content": "Stir in "
             },
             {
-                "type": "localLink",
-                "content": "sweat",
-                "href": "/blog/cooking-terminology#sweat"
+                "type": "ingredientChain",
+                "content": [
+                    {
+                        "id": "40bcea98-78ec-42de-88de-025c53318558"
+                    },
+                    {
+                        "id": "3e664508-4f6b-4bf9-8b47-b6e610d54022"
+                    }
+                ]
             },
             {
                 "type": "text",
-                "content": " and smell (about 5 minutes), stirring occasionally."
+                "content": " and cook for 3 minutes, stirring occasionally."
             }
         ],
         [
@@ -247,7 +281,14 @@
                         "id": "46152cc6-32f7-45af-94af-77153057d353"
                     },
                     {
-                        "id": "d2746cfb-e8aa-4a0f-a3dc-a1cc77ce003d"
+                        "quantity": 1,
+                        "unit": "teaspoon",
+                        "id": "00c312bf-4f23-462c-88bd-57b484c7a3b3"
+                    },
+                    {
+                        "quantity": 0.5,
+                        "unit": "cup",
+                        "id": "4540e996-b590-4c35-b5a4-9f0644422753"
                     }
                 ]
             },
@@ -259,23 +300,31 @@
         [
             {
                 "type": "text",
-                "content": "Pour or scoop all of the contents of the pot into a blender and blend with the lid on for 1 minute."
+                "content": "Turn off the heat and let cool for a few minutes."
             }
         ],
         [
             {
                 "type": "text",
-                "content": "If the pot is mostly dry now, add "
+                "content": "Once warm, pour or scoop all of the contents of the pot into a lidded blender and blend until smooth."
+            }
+        ],
+        [
+            {
+                "type": "text",
+                "content": "In the now-empty dutch oven, add "
             },
             {
                 "type": "ingredient",
                 "content": {
-                    "id": "7d9522d4-2378-4e68-a4b3-607412475d97"
+                    "id": "7d9522d4-2378-4e68-a4b3-607412475d97",
+                    "quantity": 1,
+                    "unit": "teaspoon"
                 }
             },
             {
                 "type": "text",
-                "content": ". Sear both sides of your steak in the same pot, about 3 minutes per side for a 1 1/2 inch steak."
+                "content": ". Sear both sides of your steak in the same pot, about 4 minutes per side for a 1 1/2 inch steak. If your steak has a fat cap, sear it first. Finally, sear the edges of your steak once both sides are fully seared."
             }
         ],
         [
@@ -284,21 +333,12 @@
                 "content": "Set the heat to low, then pour the blended sauce over the seared steak in the pot. Add "
             },
             {
-                "type": "ingredientChain",
-                "content": [
-                    {
-                        "id": "4540e996-b590-4c35-b5a4-9f0644422753"
-                    },
-                    {
-                        "id": "b5c8708e-cebc-473f-861c-f799438cf766"
-                    },
-                    {
-                        "id": "46f978a0-2b00-4a93-86a6-5d35d2d356bb"
-                    },
-                    {
-                        "id": "fae074fa-acfc-48f4-9a9d-7b02c25c5f53"
-                    }
-                ]
+                "type": "ingredient",
+                "content": {
+                    "id": "4540e996-b590-4c35-b5a4-9f0644422753",
+                    "quantity": 2,
+                    "unit": "cup"
+                }
             },
             {
                 "type": "text",
@@ -314,22 +354,13 @@
         [
             {
                 "type": "text",
-                "content": "Carefully take the beef out of the pot and put it in a medium mixing bowl. It will be very soft and prone to falling apart, but you want to avoid leaving small pieces of beef in the sauce. In the bowl, use tongs or two forks to shred up the beef."
+                "content": "Carefully take the beef out of the pot and put it in a medium mixing bowl. It will be very soft and prone to falling apart, but you want to avoid leaving small pieces of beef in the sauce. Use two forks to shred up the beef and salt to taste, adding some of the sauce if needed for flavor and moisture."
             }
         ],
         [
             {
                 "type": "text",
-                "content": "Your birria beef is ready! If your sauce has thickened, add a cup of water or two, and use it as a consomme for dipping your tacos. See "
-            },
-            {
-                "type": "localLink",
-                "content": "the Fried Birria Tacos recipe",
-                "href": "/recipes/fried-birria-tacos"
-            },
-            {
-                "type": "text",
-                "content": " for how to assemble and fry up some tacos."
+                "content": "Your birria beef is ready! If your sauce has thickened, add a cup of water or two, and use it as a consomme for dipping your tacos. Enjoy!"
             }
         ]
     ]

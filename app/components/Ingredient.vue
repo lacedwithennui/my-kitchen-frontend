@@ -17,7 +17,7 @@ const ingredientValue = computed(() => {
     if (props.withChunk && props.getIngredientFromMap !== undefined) {
         const ingredientFromMap = props.getIngredientFromMap!((props.ingredient as InlineIngredient).id as UUID);
         if (!ingredientFromMap) {
-            throw new Error("Couldn't get an ingredient by ID.");
+            throw new Error(`Couldn't get ingredient ${(props.ingredient as InlineIngredient).id} by ID.`);
         }
         return ingredientFromMap;
     }
@@ -62,8 +62,10 @@ const ingredientString = computed(() => {
 
 const isFullAmountUsedInRecipe = computed(() => (props.inline ? !Boolean(quantityOverride.value) : undefined));
 
+// The following should have a tooltip: Any ingredient with a long note, non-inline ingredients with substitutions, or ingredients where isFullAmountUsedInRecipe is exactly false (other falsy values ignored).
+// 
 const hasTooltip = computed(() =>
-    Boolean(props.inline || ingredientValue.value.longNote || ingredientValue.value.substitutions.length)
+    Boolean(ingredientValue.value.longNote) || (ingredientValue.value.substitutions.length && !props.inline) || isFullAmountUsedInRecipe.value === false
 );
 
 const { ingredientContainerRefName, tooltipComponentRefName, handleMouseEnter, handleMouseLeave } = useAdaptiveTooltip(
@@ -79,7 +81,7 @@ const { ingredientContainerRefName, tooltipComponentRefName, handleMouseEnter, h
             <!-- prettier-ignore -->
             <span class="ingredient-inline-note" v-if="ingredientValue.inlineNote"> ({{ ingredientValue.inlineNote }})</span>
             <ChartPieIcon v-if="inline && !isFullAmountUsedInRecipe" class="icon-inline" />
-            <ArrowLeftRightIcon v-if="ingredientValue.substitutions.length" class="icon-inline" />
+            <ArrowLeftRightIcon v-if="ingredientValue.substitutions.length && !inline" class="icon-inline" />
             <InfoIcon class="icon-inline note-icon" v-if="ingredientValue.longNote" />
         </span>
         <IngredientTooltip
